@@ -1,0 +1,49 @@
+common:
+  save_dir: ./exp_data/demo/vitro_dense/spoc/exp2/
+  gpu_ids: [0,1,2,3]
+  rseed: 2
+  norm: minMax
+  ang: [-10, 10]
+
+train_data:
+  data_path: ./exp_data/datasets/vitro_dense/filtered_tomogram_ang10.mrc
+  data_size: 64
+  cropsize: 64
+  
+test_data:
+  valid: True
+  tgt_path: ./exp_data/datasets/vitro_dense/filtered_specimen.mrc
+  cropsize: 128
+
+model_param:
+  batchnorm: in
+  channels: 64
+  dropout: 0.3
+  k: 1
+  restore_weights: False
+  restore_model_path: ''
+  chkpoint_num: 400
+
+train_param:
+  epochs: 400
+  batch_size: 8
+  lr: 0.0004
+  lr_rp: 0.0004
+  update_interval: 40
+  policy_interval: 10
+  use_decay: False
+  decay_rate: 0.995
+  sigma: 0.05
+  g_rot: 256
+
+policy_param:
+  scheme: spoc
+  spo_aplha: 0.2
+  spo_beta: 0.05
+  spoc_z_dim: 32
+  spoc_q_sigma: 10.0
+  spoc_div_D: 45.0
+  spoc_div_lam: 1.0
+  spoc_cov_C: 0.2
+  spoc_cov_mu: 3.0
+

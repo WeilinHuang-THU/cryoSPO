@@ -1,0 +1,24 @@
+common:
+  gpu_ids: [0,1,2,3]
+  rseed: 1
+  norm: minMax
+  ang: [-10, 10]
+  
+test_data:
+  data_path: ./exp_data/datasets/vitro_dense/filtered_tomogram_ang10.mrc
+  valid: True
+  tgt_path: ./exp_data/datasets/vitro_dense/filtered_specimen.mrc
+  cropsize: 128
+
+model_param:
+  batchnorm: in
+  channels: 64
+  dropout: 0.3
+  k: 1
+  restore_weights: True
+  restore_model_path: './exp_data/demo/vitro_dense_ang10_spo/'
+  chkpoint_num: 400
+
+train_param:
+  batch_size: 8
+
