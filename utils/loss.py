@@ -40,14 +40,15 @@ def diversity_repulsion_loss(
     
 
 
-def compute_div_loss(R, margin=0.0, mode='hinge'):
+def compute_div_loss(R, margin=45.0, mode='hinge'):
     assert mode in ['hinge', 'exp', 'power'], "mode must be 'hinge', 'exp', 'power'"
     D = pairwise_angles_from_R(R)
     loss = diversity_repulsion_loss(D, mode=mode, margin_deg=margin)
 
     return loss
 
-def compute_cov_loss(mask, R, c=0.0, mode='relu'):
+def compute_cov_loss(mask, R, c=0.2, mode='relu'):
+
     mask_rot = rotate_3d_by_angles(mask, R)
     overlap_ratio = (mask_rot * mask).sum(dim=(1,2,3)) / mask.sum(dim=(1,2,3))
     

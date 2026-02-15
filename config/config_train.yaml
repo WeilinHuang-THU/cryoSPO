@@ -1,18 +1,18 @@
 common:
-  save_dir: ./exp_data/demo/vitro_dense/spoc/exp2/
+  save_dir: ./exp/models/spo/exp1/
   gpu_ids: [0,1,2,3]
-  rseed: 2
+  rseed: 1
   norm: minMax
   ang: [-10, 10]
 
 train_data:
-  data_path: ./exp_data/datasets/vitro_dense/filtered_tomogram_ang10.mrc
+  data_path: ./exp/datasets/vitro_dense/filtered_tomogram_ang10.mrc
   data_size: 64
   cropsize: 64
   
 test_data:
   valid: True
-  tgt_path: ./exp_data/datasets/vitro_dense/filtered_specimen.mrc
+  tgt_path: ./exp/datasets/vitro_dense/filtered_specimen.mrc
   cropsize: 128
 
 model_param:
@@ -37,7 +37,7 @@ train_param:
   g_rot: 256
 
 policy_param:
-  scheme: spoc
+  scheme: spo
   spo_aplha: 0.2
   spo_beta: 0.05
   spoc_z_dim: 32

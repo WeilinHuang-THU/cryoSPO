@@ -103,5 +103,7 @@ if __name__ == '__main__':
     set_seeds(cfg.common.rseed)
 
     logger = setup_logger("Missing Wedge Correction with SPO", cfg.model_param.restore_model_path, get_rank())
+    logger.info("Collecting env info (might take some time)")
+    logger.info("\n" + collect_env_info())
 
     test(cfg, logger)

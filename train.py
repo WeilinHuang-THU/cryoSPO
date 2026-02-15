@@ -65,6 +65,7 @@ def train(cfg, logger):
     optimizer = torch.optim.Adam([{'params': model.parameters()}], lr=cfg.train_param.lr) 
     if scheme == "spoc":
         optimizer_rp = torch.optim.Adam([{'params': model.rp.parameters()}], lr=cfg.train_param.lr_rp)
+    
     if cfg.train_param.use_decay:
         scheduler  = torch.optim.lr_scheduler.ExponentialLR(optimizer, gamma=cfg.train_param.decay_rate)
     else:
@@ -209,13 +210,13 @@ def train(cfg, logger):
         loss_consistency = loss_consistency.mean()
         loss = loss_consistency
 
-        log_info = "Iter {}: Loss = {:.4f}, consist: {:.4f}".format(i, loss.item(), loss_consistency.item())
-        
         if scheme == 'spoc':
             loss_div = compute_div_loss(R, margin=cfg.policy_param.spoc_div_D) * cfg.policy_param.spoc_div_lam
             loss_cov = compute_cov_loss(mask_wedge_ball, R, c=cfg.policy_param.spoc_cov_C) * cfg.policy_param.spoc_cov_mu
 
             loss = loss_consistency + loss_div + loss_cov
+
+        log_info = "Iter {}: Loss = {:.4f}, consist: {:.4f}".format(i, loss.item(), loss_consistency.item())
 
         optimizer.zero_grad()
         loss.backward()
@@ -244,7 +245,6 @@ def train(cfg, logger):
                     distribution = train_loader.dataset.distribution
                     np.save(distribution_path_tmp, distribution)
                     os.rename(distribution_path_tmp, distribution_path)
-
 
             if process % cfg.train_param.update_interval == 0:
                 # Plot current rotation distribution
@@ -367,6 +367,8 @@ if __name__ == "__main__":
     with open(output_config_path, 'w') as f:
         f.write(cfg.dump())
     logger = setup_logger("Missing Wedge Correction with SPO", cfg.common.save_dir, get_rank())
+    logger.info("Collecting env info (might take some time)")
+    logger.info("\n" + collect_env_info())
 
     ### Start training
     train(cfg, logger)

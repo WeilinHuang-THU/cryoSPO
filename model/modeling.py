@@ -57,15 +57,12 @@ class rotation_policy(nn.Module):
     def forward(self, z, dq):
         x = self.net(z)
 
-        if self.out_dim == 4:
+        x = quat_normalize(x)
+        if dq is not None:
+            x = quat_mul(dq, x)
             x = quat_normalize(x)
-            if dq is not None:
-                x = quat_mul(dq, x)
-                x = quat_normalize(x)
-            x = self.quat_to_euler_zyz(x, degrees=True)
-        else:
-            x = x.clamp(self.low, self.high)
-        
+        x = self.quat_to_euler_zyz(x, degrees=True)
+    
         return x
 
 

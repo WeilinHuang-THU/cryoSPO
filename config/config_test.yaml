@@ -5,9 +5,9 @@ common:
   ang: [-10, 10]
   
 test_data:
-  data_path: ./exp_data/datasets/vitro_dense/filtered_tomogram_ang10.mrc
+  data_path: ./exp/datasets/vitro_dense/filtered_tomogram_ang10.mrc
   valid: True
-  tgt_path: ./exp_data/datasets/vitro_dense/filtered_specimen.mrc
+  tgt_path: ./exp/datasets/vitro_dense/filtered_specimen.mrc
   cropsize: 128
 
 model_param:
@@ -16,9 +16,12 @@ model_param:
   dropout: 0.3
   k: 1
   restore_weights: True
-  restore_model_path: './exp_data/demo/vitro_dense_ang10_spo/'
+  restore_model_path: ./exp/models/spo/exp1/
   chkpoint_num: 400
 
 train_param:
   batch_size: 8
+
+policy_param:
+  scheme: spo
 
