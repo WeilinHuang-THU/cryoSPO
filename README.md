@@ -79,7 +79,48 @@ Notes:
 - Optional validation target: ground-truth tomogram, e.g. `filtered_specimen.mrc`
 - Testing input: tomogram file to reconstruct
 
+## Datasets
 
+Dataset download:
+
+- `https://drive.google.com/file/d/1zz1zM8LR08fjlmGQ_7QOFb5mkGbw4_Jm`
+
+Dataset folder structure:
+
+```text
+datasets/
+  cellular/
+    filtered_specimen.mrc
+    filtered_tomogram_ang10.mrc
+    filtered_tomogram_ang20.mrc
+    filtered_tomogram_ang30.mrc
+    filtered_tomogram_ang40.mrc
+    filtered_tomogram_ang50.mrc
+    filtered_tomogram_ang60.mrc
+    raw_specimen.mrc
+    raw_tomogram_ideal.mrc
+  vitro/
+    filtered_specimen.mrc
+    filtered_tomogram_ang10.mrc
+    filtered_tomogram_ang20.mrc
+    filtered_tomogram_ang30.mrc
+    filtered_tomogram_ang40.mrc
+    filtered_tomogram_ang50.mrc
+    filtered_tomogram_ang60.mrc
+    raw_specimen.mrc
+    raw_tomogram_ideal.mrc
+  vitro_dense/
+    filtered_specimen.mrc
+    filtered_tomogram_ang10.mrc
+    raw_specimen.mrc
+    raw_tomogram_ideal.mrc
+```
+
+Filename suffix tips:
+
+- `filtered_specimen.mrc`: Use as the specimen/target volume (for validation or reference, e.g. `test_data.tgt_path`).
+- `filtered_tomogram_ideal.mrc`: Use as an ideal tomogram reference (no angle suffix; useful for comparison).
+- `filtered_tomogram_ang??.mrc`: Use as model input volume under a specific angle setting `??` (degree).
 
 ## Running Samples
 
