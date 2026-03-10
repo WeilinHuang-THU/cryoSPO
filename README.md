@@ -79,11 +79,15 @@ Notes:
 - Optional validation target: ground-truth tomogram, e.g. `filtered_specimen.mrc`
 - Testing input: tomogram file to reconstruct
 
-## Datasets
+## Datasets and Models
 
 Dataset download:
 
 - `https://drive.google.com/file/d/1zz1zM8LR08fjlmGQ_7QOFb5mkGbw4_Jm`
+
+Model download:
+
+- `https://drive.google.com/file/d/1MrzhHqkc8vy9X0UBnfnF1DmSJUNpXQiA`
 
 Dataset folder structure:
 
@@ -121,6 +125,26 @@ Filename suffix tips:
 - `filtered_specimen.mrc`: Use as the specimen/target volume (for validation or reference, e.g. `test_data.tgt_path`).
 - `filtered_tomogram_ideal.mrc`: Use as an ideal tomogram reference (no angle suffix; useful for comparison).
 - `filtered_tomogram_ang??.mrc`: Use as model input volume under a specific angle setting `??` (degree).
+
+
+```text
+trained_models/
+  dense_vitro_spo/
+    exp?/
+      log.txt
+      model_0400.pkl
+  dense_vitro_spoc/
+  dense_vitro_uniform/
+```
+
+Model folder tips:
+
+- `dense_vitro_spo/`, `dense_vitro_spoc/`, and `dense_vitro_uniform/` are three pretrained model groups under the dense in-vitro setting.
+- `exp?` are separate experiment runs with `rseed=?` for the same model group.
+- `model_0400.pkl` is the checkpoint saved at epoch/step `400`, which matches `chkpoint_num=400` in the example configs.
+- `log.txt` stores the corresponding training log for that run.
+- For testing, set `model_param.restore_model_path` to a specific experiment folder, for example `./trained_models/dense_vitro_spo/exp1/`.
+
 
 ## Running Samples
 
