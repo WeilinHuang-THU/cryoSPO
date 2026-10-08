@@ -84,10 +84,12 @@ Notes:
 Dataset download:
 
 - `https://drive.google.com/file/d/1zz1zM8LR08fjlmGQ_7QOFb5mkGbw4_Jm`
+- Real Proteasome：`https://drive.google.com/file/d/1n-DaMt_G40Fvl25BaQWEAi5P3DElk2fV`
 
 Model download:
 
 - `https://drive.google.com/file/d/1MrzhHqkc8vy9X0UBnfnF1DmSJUNpXQiA`
+- Real Proteasome：`https://drive.google.com/file/d/1gNaj0t6jc0e4yExNFjeisWDLjrke6-dj`
 
 Dataset folder structure:
 
